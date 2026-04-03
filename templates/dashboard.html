@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>🩺 HealthCare</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>Welcome to Your Dashboard</h1>
+    <p>Book appointments with top doctors easily</p>
+</div>
+
+<!-- Main Container -->
+<div class="main-container">
+
+    <!-- LEFT: Doctor Selection -->
+    <div class="left-panel">
+        <h2>Choose Doctor</h2>
+
+       <form method="POST">
+
+    <!-- ✅ Doctor Selection -->
+    <div class="doctor-grid">
+        {% for doc in doctors %}
+        <label class="doctor-card">
+            <input type="radio" name="doctor" value="{{doc.name}}" required>
+            <b>{{doc.name}}</b><br>
+            <small>{{doc.specialization}}</small>
+        </label>
+        {% endfor %}
+    </div>
+
+    <!-- Date -->
+    <input type="date" name="date" required>
+
+    <!-- Time -->
+    <select name="time" required>
+        <option value="">Select Time</option>
+        <option>10:00 AM</option>
+        <option>11:00 AM</option>
+        <option>12:00 PM</option>
+    </select>
+
+    <!-- Button -->
+    <button type="submit">Book Appointment</button>
+
+</form>
+    </div>
+
+    <!-- RIGHT: Appointments -->
+    <div class="right-panel">
+        <h2>Your Appointments</h2>
+
+        {% if appointments %}
+            {% for a in appointments %}
+    <div class="appointment-card">
+        <div>
+            👨‍⚕️ <b>{{a.doctor}}</b><br>
+            📅 {{a.date}} | ⏰ {{a.time}}<br>
+            Status: <span class="status">{{a.status}}</span>
+        </div>
+
+       <a href="/delete/{{a.doctor | replace(' ', '_')}}/{{a.date}}/{{a.time}}" class="delete-btn">
+            ❌
+        </a>
+    </div>
+{% endfor %}
+        {% else %}
+            <p>No appointments yet</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
